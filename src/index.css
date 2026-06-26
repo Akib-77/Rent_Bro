@@ -1,0 +1,542 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #030712;
+  color: #f1f5f9;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b0f19;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4f46e5;
+}
+
+/* Print Style Overrides */
+@media print {
+  html, body {
+    background-color: #ffffff !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  /* Hide sidebars, mobile drawers, bottom bar, buttons, select menus, close icons, notification popups, and footers */
+  aside,
+  nav,
+  button,
+  select,
+  header,
+  .no-print,
+  .fixed.top-5.right-5,
+  [role="dialog"] button,
+  button[title="Open Menu Drawer"],
+  form > div.p-4.border-t {
+    display: none !important;
+  }
+
+  /* Un-dock the main body to allow a clean full page canvas */
+  main {
+    height: auto !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+  }
+
+  .flex-1, .max-w-7xl, .space-y-6, .p-4, .sm:p-6, .lg:p-8 {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+  }
+
+  /* Ensure deep high-contrast text rendering on white paper */
+  div, table, tr, th, td, h1, h2, h3, h4, h5, h6, span, p {
+    color: #0f172a !important;
+    background-color: transparent !important;
+    background: transparent !important;
+    border-color: #cbd5e1 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  /* Format printable tables elegantly */
+  table {
+    border-collapse: collapse !important;
+    width: 100% !important;
+    margin-top: 15px !important;
+  }
+
+  th, td {
+    border: 1px solid #94a3b8 !important;
+    padding: 8px 12px !important;
+    font-size: 11px !important;
+    color: #0f172a !important;
+  }
+
+  th {
+    background-color: #f1f5f9 !important;
+    font-weight: 700 !important;
+  }
+
+  /* High contrast colors for print */
+  .text-rose-400 {
+    color: #b91c1c !important;
+    font-weight: 700 !important;
+  }
+
+  .text-emerald-400 {
+    color: #166534 !important;
+    font-weight: 700 !important;
+  }
+
+  .text-indigo-400 {
+    color: #3730a3 !important;
+    font-weight: 700 !important;
+  }
+
+  /* ---------------- INVOICE SPECIFIC PRINT STYLES ---------------- */
+  /* If the printable invoice is active, we hide all background dashboard page components */
+  body:has(#printable-invoice) > *:not(div:has(> #printable-invoice)) {
+    display: none !important;
+  }
+
+  /* Reset layout for backdrop parent holding the invoice card */
+  div:has(> #printable-invoice) {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: flex-start !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    z-index: 99999 !important;
+  }
+
+  #printable-invoice {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid #94a3b8 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    width: 100% !important;
+    max-width: 500px !important;
+    padding: 0 !important;
+    margin: 20px auto !important;
+    position: static !important;
+  }
+
+  #printable-invoice > div:first-child {
+    background-color: #f8fafc !important;
+    background: #f8fafc !important;
+    border-bottom: 1px solid #cbd5e1 !important;
+    padding: 24px !important;
+  }
+
+  #printable-invoice > div:first-child h3,
+  #printable-invoice > div:first-child p,
+  #printable-invoice > div:first-child span {
+    color: #0f172a !important;
+  }
+
+  /* Hide the modal close button and bottom action bar inside the invoice during printing */
+  #printable-invoice button,
+  #printable-invoice > div:last-child {
+    display: none !important;
+  }
+}
+
+/* ---------------- LIGHT MODE OVERRIDES ---------------- */
+
+/* Root and Base */
+.light {
+  background-color: #ffffff !important;
+  color: #334155 !important;
+}
+
+.light body {
+  background-color: #f8fafc !important;
+  color: #334155 !important;
+}
+
+.light ::-webkit-scrollbar-track {
+  background: #f8fafc;
+}
+
+.light ::-webkit-scrollbar-thumb {
+  background: #e2e8f0;
+}
+
+.light ::-webkit-scrollbar-thumb:hover {
+  background: #3b82f6;
+}
+
+/* Sidebar overrides */
+.light aside {
+  background-color: #ffffff !important;
+  border-right: 1px solid #e2e8f0 !important;
+}
+
+.light aside h1,
+.light aside .text-white {
+  color: #334155 !important;
+}
+
+.light aside .text-slate-400 {
+  color: #64748b !important;
+}
+
+.light aside .text-slate-500 {
+  color: #94a3b8 !important;
+}
+
+.light aside .bg-slate-900\/20 {
+  background-color: #f8fafc !important;
+}
+
+.light aside .bg-slate-900\/40 {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+}
+
+.light aside .border-slate-900 {
+  border-color: #e2e8f0 !important;
+}
+
+/* Sidebar navigation item overrides */
+.light aside button {
+  color: #64748b !important;
+}
+
+.light aside button:hover {
+  background-color: #f8fafc !important;
+  color: #334155 !important;
+}
+
+.light aside button.bg-slate-900 {
+  background-color: #eff6ff !important;
+  color: #2563eb !important;
+}
+
+.light aside button.bg-slate-900 svg {
+  color: #2563eb !important;
+}
+
+/* Header and Controls */
+.light header {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+}
+
+.light header span,
+.light header h1,
+.light header h2,
+.light header h3,
+.light header h4 {
+  color: #334155 !important;
+}
+
+/* Override background colors of generic cards and sections */
+.light .bg-slate-900,
+.light .bg-slate-850,
+.light .bg-slate-800,
+.light .bg-slate-900\/40,
+.light .bg-slate-950\/40,
+.light .bg-slate-900\/60,
+.light .bg-slate-950\/30,
+.light .bg-slate-900\/20,
+.light .bg-slate-950\/20,
+.light .bg-slate-900\/95,
+.light .bg-slate-950\/80,
+.light .bg-slate-950 {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+  color: #334155 !important;
+  box-shadow: 0 2px 10px rgba(15,23,42,0.05) !important;
+}
+
+/* Subtle background elements for cards and alerts */
+.light .bg-indigo-500\/10,
+.light .bg-indigo-600\/10 {
+  background-color: #f8fafc !important;
+  border-color: #e2e8f0 !important;
+  color: #334155 !important;
+}
+
+.light .bg-emerald-500\/10 {
+  background-color: #dcfce7 !important;
+  border-color: #bbf7d0 !important;
+  color: #15803d !important;
+}
+
+.light .bg-amber-500\/10 {
+  background-color: #fef3c7 !important;
+  border-color: #fde68a !important;
+  color: #b45309 !important;
+}
+
+.light .bg-rose-500\/10,
+.light .bg-red-500\/10 {
+  background-color: #fee2e2 !important;
+  border-color: #fecaca !important;
+  color: #dc2626 !important;
+}
+
+.light .bg-teal-500\/10 {
+  background-color: #dcfce7 !important;
+  border-color: #bbf7d0 !important;
+  color: #15803d !important;
+}
+
+.light .bg-blue-500\/10 {
+  background-color: #eff6ff !important;
+  border-color: #bfdbfe !important;
+  color: #2563eb !important;
+}
+
+/* General Layout Elements & Typography */
+.light h1, .light h2, .light h3, .light h4, .light h5, .light h6, .light strong {
+  color: #334155 !important;
+}
+
+.light p, .light span, .light div, .light label {
+  color: #64748b !important;
+}
+
+/* Precise high-contrast text replacements */
+.light .text-white {
+  color: #334155 !important;
+}
+
+.light .text-slate-50,
+.light .text-slate-100,
+.light .text-slate-200,
+.light .text-slate-300 {
+  color: #334155 !important;
+}
+
+.light .text-slate-400 {
+  color: #64748b !important; /* slate-500 */
+}
+
+.light .text-slate-500 {
+  color: #94a3b8 !important; /* slate-400 */
+}
+
+/* Dynamic text accent overrides for light background contrast */
+.light .text-indigo-400,
+.light .text-indigo-300,
+.light .text-indigo-200 {
+  color: #2563eb !important; /* Blue 600 */
+}
+
+.light .text-emerald-400,
+.light .text-emerald-300 {
+  color: #16a34a !important; /* Emerald 600 */
+}
+
+.light .text-teal-400,
+.light .text-teal-300 {
+  color: #16a34a !important; /* Emerald 600 */
+}
+
+.light .text-amber-400,
+.light .text-amber-300 {
+  color: #b45309 !important; /* Amber 700 */
+}
+
+.light .text-rose-400,
+.light .text-red-400 {
+  color: #dc2626 !important; /* Red 600 */
+}
+
+.light .text-blue-400 {
+  color: #2563eb !important; /* Blue 600 */
+}
+
+.light .text-purple-400 {
+  color: #2563eb !important; /* Blue 600 */
+}
+
+/* Main Cards / Bento Grids Borders */
+.light .border-slate-800,
+.light .border-slate-900,
+.light .border-slate-800\/80,
+.light .border-slate-800\/60,
+.light .border-slate-700 {
+  border-color: #e2e8f0 !important;
+}
+
+/* Hover background logic overrides */
+.light .hover\:bg-slate-850:hover,
+.light .hover\:bg-slate-800:hover {
+  background-color: #f8fafc !important;
+}
+
+/* Forms & Inputs */
+.light input,
+.light select,
+.light textarea {
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  color: #334155 !important;
+}
+
+.light input:focus,
+.light select:focus,
+.light textarea:focus {
+  border-color: #3b82f6 !important;
+  outline: none !important;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.15) !important;
+}
+
+.light select option {
+  background-color: #ffffff !important;
+  color: #334155 !important;
+}
+
+/* Spreadsheet Tables */
+.light table {
+  background-color: #ffffff !important;
+  border-radius: 12px !important;
+}
+
+.light th {
+  background-color: #f8fafc !important;
+  color: #475569 !important;
+  border-color: #e2e8f0 !important;
+  font-weight: 600 !important;
+  padding-top: 14px !important;
+  padding-bottom: 14px !important;
+}
+
+.light td {
+  background-color: #ffffff !important;
+  color: #334155 !important;
+  border-color: #e2e8f0 !important;
+  padding-top: 16px !important;
+  padding-bottom: 16px !important;
+}
+
+.light tr:nth-child(even) td {
+  background-color: #f8fafc !important;
+}
+
+.light tr:hover td {
+  background-color: #f1f5f9 !important;
+}
+
+/* Modals & Dialogs */
+.light [role="dialog"],
+.light .fixed.inset-0 .bg-slate-900,
+.light .fixed.inset-0 .bg-slate-950\/40,
+.light .fixed.inset-0 .bg-slate-900\/40,
+.light .fixed.inset-0 .bg-slate-950,
+.light .fixed.inset-0 .bg-slate-950\/80 {
+  background-color: #ffffff !important;
+  color: #334155 !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.1) !important;
+}
+
+.light .fixed.inset-0 label {
+  color: #475569 !important;
+}
+
+.light .fixed.inset-0 .text-white {
+  color: #334155 !important;
+}
+
+.light .fixed.inset-0 .text-slate-400 {
+  color: #64748b !important;
+}
+
+/* Sticky Bottom Bar for Mobile */
+.light nav.fixed.bottom-0 {
+  background-color: rgba(255, 255, 255, 0.98) !important;
+  border-top: 1px solid #e2e8f0 !important;
+  box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.03) !important;
+}
+
+.light nav.fixed.bottom-0 button {
+  color: #64748b !important;
+}
+
+.light nav.fixed.bottom-0 button.text-indigo-400 {
+  color: #3b82f6 !important;
+}
+
+/* Custom chart adjustments */
+.light div.w-1.bg-slate-800,
+.light .bg-slate-800 {
+  background-color: #e2e8f0 !important;
+}
+
+.light svg circle[stroke="#1e293b"] {
+  stroke: #e2e8f0 !important;
+}
+
+/* Save / Primary Action Buttons should keep solid visible color style */
+.light .bg-indigo-600 {
+  background-color: #3b82f6 !important;
+  color: #ffffff !important;
+}
+
+.light .bg-indigo-600:hover {
+  background-color: #2563eb !important;
+}
+
+.light .bg-emerald-600 {
+  background-color: #16a34a !important;
+  color: #ffffff !important;
+}
+
+.light .bg-emerald-600:hover {
+  background-color: #15803d !important;
+}
+
+.light .bg-indigo-600 text-indigo-400 {
+  color: #ffffff !important;
+}
+
+/* Ensure proper coloring on notification popup and other elements */
+.light .animate-fade-in-up {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+  color: #334155 !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05) !important;
+}
+
+

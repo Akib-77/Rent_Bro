@@ -1,0 +1,6 @@
+{
+  "name": "Niketon K Mess Management",
+  "description": "A comprehensive mess management dashboard for tracking monthly bills, payments, dues, and member expenses.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
