@@ -1,6 +1,6 @@
 {
   "name": "Niketon K Mess Management",
-  "description": "A comprehensive mess management dashboard for tracking monthly bills, payments, dues, and member expenses.",
+  "description": "Multi-Tenant Mess Management & Bachelor Billing SaaS with secure authentication, isolated workspaces, dynamic notice boards, and automatic GitHub deployment sync.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

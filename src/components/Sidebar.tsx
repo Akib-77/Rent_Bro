@@ -22,9 +22,21 @@ interface SidebarProps {
   theme: 'light' | 'dark';
   onToggleTheme: () => void;
   messName?: string;
+  userProfile?: any;
+  onLogout?: () => void;
+  onLoginClick?: () => void;
 }
 
-export default function Sidebar({ activeTab, onTabChange, theme, onToggleTheme, messName }: SidebarProps) {
+export default function Sidebar({ 
+  activeTab, 
+  onTabChange, 
+  theme, 
+  onToggleTheme, 
+  messName,
+  userProfile,
+  onLogout,
+  onLoginClick
+}: SidebarProps) {
   const menuItems = [
     { id: 'Dashboard' as TabId, label: 'Dashboard', icon: LayoutDashboard },
     { id: 'Members' as TabId, label: 'Members', icon: Users },
@@ -102,31 +114,46 @@ export default function Sidebar({ activeTab, onTabChange, theme, onToggleTheme, 
           </button>
         </div>
 
-        <div className="flex items-center justify-between p-2 rounded-2xl hover:bg-slate-900/60 transition-colors cursor-pointer group border border-transparent hover:border-slate-800">
-          <div className="flex items-center gap-3">
-            <div className="relative">
-              <img
-                src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&h=100&q=80"
-                alt="Manager Avatar"
-                className="w-10 h-10 rounded-full object-cover border border-slate-800"
-              />
-              <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-500 border-2 border-slate-950 rounded-full"></span>
+        {userProfile ? (
+          <>
+            <div className="flex items-center justify-between p-2 rounded-2xl hover:bg-slate-900/60 transition-colors cursor-pointer group border border-transparent hover:border-slate-800">
+              <div className="flex items-center gap-3">
+                <div className="relative">
+                  <img
+                    src={userProfile.photoURL || `https://api.dicebear.com/7.x/adventurer/svg?seed=${encodeURIComponent(userProfile.email || 'seed')}`}
+                    alt="User Avatar"
+                    className="w-10 h-10 rounded-full object-cover border border-slate-800"
+                  />
+                  <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-500 border-2 border-slate-950 rounded-full"></span>
+                </div>
+                <div className="min-w-0">
+                  <p className="text-xs font-bold text-white truncate max-w-[120px]">{userProfile.displayName || 'Boarder'}</p>
+                  <p className="text-[10px] text-indigo-400 font-semibold uppercase tracking-wider">Workspace Owner</p>
+                </div>
+              </div>
             </div>
-            <div>
-              <p className="text-xs font-bold text-white">Manager</p>
-              <p className="text-[10px] text-indigo-400 font-semibold uppercase tracking-wider">Mess Manager</p>
-            </div>
-          </div>
-          <ChevronRight className="w-4 h-4 text-slate-500 group-hover:text-slate-300 transition-colors" />
-        </div>
 
-        <button
-          onClick={() => alert('Log Out clicked!')}
-          className="w-full flex items-center gap-3 px-3 py-2 text-sm font-medium text-slate-400 hover:text-rose-400 rounded-xl hover:bg-rose-500/10 transition-colors border border-transparent hover:border-rose-500/20"
-        >
-          <LogOut className="w-4.5 h-4.5 text-slate-500 group-hover:text-rose-400 transition-colors" />
-          <span>Log Out</span>
-        </button>
+            <button
+              onClick={onLogout}
+              className="w-full flex items-center gap-3 px-3 py-2 text-sm font-medium text-slate-400 hover:text-rose-400 rounded-xl hover:bg-rose-500/10 transition-colors border border-transparent hover:border-rose-500/20 cursor-pointer"
+            >
+              <LogOut className="w-4.5 h-4.5 text-slate-500 group-hover:text-rose-400 transition-colors" />
+              <span>Log Out</span>
+            </button>
+          </>
+        ) : (
+          <>
+            <div className="p-3 bg-indigo-600/10 border border-indigo-500/20 rounded-2xl text-center space-y-2">
+              <p className="text-[10px] text-indigo-300 font-medium">You are in Demo Mode</p>
+              <button
+                onClick={onLoginClick}
+                className="w-full py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs rounded-xl transition-all shadow-md active:scale-95 cursor-pointer"
+              >
+                Sign In to Sync
+              </button>
+            </div>
+          </>
+        )}
       </div>
     </aside>
   );

@@ -1,0 +1,152 @@
+{
+  "collections": {
+    "users": {
+      "fields": {
+        "uid": "string",
+        "email": "string",
+        "displayName": "string",
+        "photoURL": "string",
+        "phoneNumber": "string",
+        "currentMessId": "string"
+      },
+      "indexes": []
+    },
+    "messes": {
+      "fields": {
+        "id": "string",
+        "name": "string",
+        "address": "string",
+        "ownerId": "string",
+        "ownerName": "string",
+        "phoneNumber": "string",
+        "roomsCount": "number",
+        "defaultCurrency": "string",
+        "billingStartDate": "string",
+        "inviteCode": "string",
+        "description": "string",
+        "logoURL": "string",
+        "coverURL": "string"
+      },
+      "indexes": [
+        {
+          "fields": [
+            { "fieldPath": "ownerId", "order": "ASCENDING" }
+          ]
+        },
+        {
+          "fields": [
+            { "fieldPath": "inviteCode", "order": "ASCENDING" }
+          ]
+        }
+      ]
+    },
+    "members": {
+      "fields": {
+        "id": "string",
+        "messId": "string",
+        "name": "string",
+        "avatar": "string",
+        "rent": "number",
+        "wifi": "number",
+        "water": "number",
+        "gas": "number",
+        "maid": "number",
+        "groceryTrash": "number",
+        "other": "number",
+        "advance": "number",
+        "paid": "number",
+        "status": "string",
+        "month": "string",
+        "year": "number"
+      },
+      "indexes": [
+        {
+          "fields": [
+            { "fieldPath": "messId", "order": "ASCENDING" },
+            { "fieldPath": "month", "order": "ASCENDING" },
+            { "fieldPath": "year", "order": "ASCENDING" }
+          ]
+        }
+      ]
+    },
+    "expenses": {
+      "fields": {
+        "id": "string",
+        "messId": "string",
+        "name": "string",
+        "amount": "number",
+        "category": "string",
+        "date": "string",
+        "month": "string",
+        "year": "number"
+      },
+      "indexes": [
+        {
+          "fields": [
+            { "fieldPath": "messId", "order": "ASCENDING" },
+            { "fieldPath": "month", "order": "ASCENDING" },
+            { "fieldPath": "year", "order": "ASCENDING" }
+          ]
+        }
+      ]
+    },
+    "meals": {
+      "fields": {
+        "id": "string",
+        "messId": "string",
+        "memberId": "string",
+        "memberName": "string",
+        "date": "string",
+        "lunch": "number",
+        "dinner": "number",
+        "month": "string",
+        "year": "number"
+      },
+      "indexes": [
+        {
+          "fields": [
+            { "fieldPath": "messId", "order": "ASCENDING" },
+            { "fieldPath": "month", "order": "ASCENDING" },
+            { "fieldPath": "year", "order": "ASCENDING" }
+          ]
+        }
+      ]
+    },
+    "notices": {
+      "fields": {
+        "id": "string",
+        "messId": "string",
+        "title": "string",
+        "content": "string",
+        "date": "string",
+        "category": "string",
+        "author": "string"
+      },
+      "indexes": [
+        {
+          "fields": [
+            { "fieldPath": "messId", "order": "ASCENDING" }
+          ]
+        }
+      ]
+    },
+    "settings": {
+      "fields": {
+        "messId": "string",
+        "paymentMethod": "string",
+        "managerEmail": "string",
+        "currencyIcon": "string",
+        "billingMonth": "string",
+        "theme": "string",
+        "language": "string"
+      },
+      "indexes": [
+        {
+          "fields": [
+            { "fieldPath": "messId", "order": "ASCENDING" }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,65 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Default deny catch-all (Pillar 1 / Global Safety Net)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return request.auth.uid == userId;
+    }
+
+    function getUserCurrentMessId() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.currentMessId;
+    }
+
+    // User profile matching
+    match /users/{userId} {
+      allow read, write: if isSignedIn() && isOwner(userId);
+    }
+    
+    // Mess document matching
+    match /messes/{messId} {
+      allow create: if isSignedIn() && request.resource.data.ownerId == request.auth.uid;
+      allow read: if isSignedIn() && (resource.data.ownerId == request.auth.uid || messId == getUserCurrentMessId());
+      allow update, delete: if isSignedIn() && resource.data.ownerId == request.auth.uid;
+    }
+    
+    // Boarders (members) in a mess
+    match /members/{memberId} {
+      allow create, update: if isSignedIn() && request.resource.data.messId == getUserCurrentMessId();
+      allow read, delete: if isSignedIn() && resource.data.messId == getUserCurrentMessId();
+    }
+    
+    // Expenses in a mess
+    match /expenses/{expenseId} {
+      allow create, update: if isSignedIn() && request.resource.data.messId == getUserCurrentMessId();
+      allow read, delete: if isSignedIn() && resource.data.messId == getUserCurrentMessId();
+    }
+    
+    // Meals in a mess
+    match /meals/{mealId} {
+      allow create, update: if isSignedIn() && request.resource.data.messId == getUserCurrentMessId();
+      allow read, delete: if isSignedIn() && resource.data.messId == getUserCurrentMessId();
+    }
+    
+    // Notices in a mess
+    match /notices/{noticeId} {
+      allow create, update: if isSignedIn() && request.resource.data.messId == getUserCurrentMessId();
+      allow read, delete: if isSignedIn() && resource.data.messId == getUserCurrentMessId();
+    }
+    
+    // Settings in a mess
+    match /settings/{settingId} {
+      allow create, update: if isSignedIn() && request.resource.data.messId == getUserCurrentMessId();
+      allow read, delete: if isSignedIn() && resource.data.messId == getUserCurrentMessId();
+    }
+  }
+}
